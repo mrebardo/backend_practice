@@ -1,69 +1,124 @@
-﻿using System;
-using System.Diagnostics.CodeAnalysis;
-using System.Runtime.InteropServices;
-
-namespace _1KB9_GitDemo
+﻿namespace _1KB9_GitDemo
 {
     internal class Program
-    {
+    {   
         static void Main(string[] args)
         {
-
             //Задание 1
 
-            Console.Write("Введите температуру вашей комнаты в цельсиях: ");
-            double C = int.Parse(Console.ReadLine());
-            double F = C * 9 / 5 + 32;
-            Console.WriteLine($"Температура твоей комнаты по фаренгейту: {F}");
+            Console.WriteLine("=========================================");
+
+            var m1 = new Movie();
+            var m2 = new Movie("Матрица");
+            var m3 = new Movie("Начало", "Фантастика", 9);
+
+            m1.PrintInfo();
+            m2.PrintInfo();
+            m3.PrintInfo();
+
+            Console.WriteLine("=========================================");
             
             //Задание 2
 
-            Console.Write("Введите первое число: ");
-            int num1 = int.Parse(Console.ReadLine());
-            Console.Write("Введите второе число: ");
-            int num2 = int.Parse(Console.ReadLine());
-            Console.Write("Введите третье число: ");
-            int num3 = int.Parse(Console.ReadLine());
+            var kettle = new Kettle();
+            kettle.Name = "Redmond";
+            kettle.TurnOn();
+            kettle.Boil();
 
-            double avg = (double)(num1+num2+num3)/3;
+            var toaster = new Toaster();
+            toaster.Name = "Philips";
+            toaster.TurnOn();
+            toaster.Toast();
 
-            Console.WriteLine($"Среднее арифметическое чисел {num1}, {num2} и {num3} = {avg}");
-            Console.WriteLine("Объяснение: Для того чтобы вычислить среднее арифметическое чисел нужно узнать их сумму и поделить на количество чисел");
+            var k = new Kettle();
+            var t = new Toaster();
 
-            //Задание 3
+            k.Beep();
+            t.Beep();
 
-            Console.Write("Введите первое число: ");
-            int calc1 = int.Parse(Console.ReadLine());
-            Console.Write("Введите второе число: ");
-            int calc2 = int.Parse(Console.ReadLine());
+            Console.WriteLine("=========================================");
+        }
 
-            while (true) {
-                Console.Write("Введите арифметическое действие (+, -, *, /): ");
-                string arif = Console.ReadLine();
-                
-                if (arif == "+") {
-                    int sum = calc1 + calc2;
-                    Console.WriteLine($"Сумма заданных чисел = {sum}");
-                    break;
-                } else if (arif == "-") {
-                    int sub = calc1 - calc2;
-                    Console.WriteLine($"Разность заданных чисел = {sub}");
-                    break;
-                } else if (arif == "*") {
-                    int mul = calc1 * calc2;
-                    Console.WriteLine($"Произведение заданных чисел = {mul}");
-                    break;
-                } else if (arif == "/") {
-                    int div = calc1 / calc2;
-                    Console.WriteLine($"Частное (целое) заданных чисел = {div}");
-                    double div2 = (double)calc1/calc2;
-                    Console.WriteLine($"Частное (точное) заданных чисел = {div2}");
-                    break;
-                } else
+        public class Movie
+        {
+            public string Title { get; set; } = string.Empty;
+            public string Genre { get; set; } =  string.Empty;
+            public double Rating { 
+                get;
+                set
                 {
-                    Console.WriteLine("Неизвестное арифметическое действие!");
-                    continue;
+                    if (value < 0 || value > 10)
+                    {
+                        Rating = 0;
+                    }
+                    else
+                    {
+                        field = value;
+                    }
                 }
+            }
+
+            public Movie(string title, string genre, double rating)
+            {
+                Title = title;
+                Genre = genre;
+                Rating = rating;
+            }
+            
+            public Movie() : this("Без названия", "Неизвестен", 0)
+            {
+            }
+
+            public Movie(string title) : this(title, "Неизвестен", 0) 
+            {
+            }
+
+            public void PrintInfo()
+            {
+                Console.WriteLine($"Название: {Title}, жанр: {Genre}, рейтинг: {Rating}");
+            }
+        }
+
+        public class Device
+        {
+            public string Name { get; set; } = string.Empty;
+
+            public void TurnOn()
+            {
+                Console.WriteLine("Устройство включено.");
+            }
+
+            public virtual void Beep()
+            {
+                Console.WriteLine("Устройство подаёт сигнал.");
+            }
+        }
+
+        public class Kettle : Device
+        {
+
+            public void Boil()
+            {
+                Console.WriteLine($"{Name} кипятит воду.");
+            }
+
+            public override void Beep()
+            {
+                Console.WriteLine("Чайник пикнул: пи-пи!");
+            }
+        }
+
+        public class Toaster : Device
+        {
+
+            public void Toast()
+            {
+                Console.WriteLine($"{Name} поджаривает хлеб.");
+            }
+
+            public override void Beep()
+            {
+                Console.WriteLine("Тостер пикнул: динь!");
             }
         }
     }

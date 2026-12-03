@@ -8,4 +8,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="1KB9_GitDemo\**" />
+    <EmbeddedResource Remove="1KB9_GitDemo\**" />
+    <None Remove="1KB9_GitDemo\**" />
+  </ItemGroup>
+
 </Project>
