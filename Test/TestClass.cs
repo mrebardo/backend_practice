@@ -1,9 +1,16 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-public static class TestClass
+namespace _1KB9_GitDemo
 {
-    public static void Print(string s)
+    internal class Programm
     {
-        Console.WriteLine(s);
+        static void Main2(string[] args)
+        {
+            
+        }
     }
 }
